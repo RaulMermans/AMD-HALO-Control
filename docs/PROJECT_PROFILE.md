@@ -1,51 +1,50 @@
-# Project profile — 22 November 2026
+# Project profile — 28 November 2026
 
-HALO Control is a **single-host, local-first AI compute control plane** on AMD Halo hardware. The complete implementation is private; this public edition contains an architecture-oriented explanation, synthetic demonstrations and a [sanitized acceptance summary](PHYSICAL_ACCEPTANCE_2026-11-22.md).
+HALO Control is a **single-host, local-first AI infrastructure control plane** for AMD Halo workstations. This public architecture edition contains re-authored documentation and synthetic examples, not the private implementation.
 
 **Evidence scale:** 0 Missing · 1 Researched · 2 Canonicalized · 3 Specified · 4 Implemented · 5 Evaluated within a stated boundary · 6 Production proven.
 
-**Important:** Level 5 does not mean externally audited or production ready. No capability is assigned 6 based on this pilot. An observed hardware test does not imply ongoing availability or multi-host behavior.
-
 | Dimension | Current evidence |
 | --- | --- |
-| Architecture | Headless control plane + separate compute-plane daemon; policy, workload, admission, operations and UI have distinct authorities |
-| Runtime | Operator-reviewed local pilot on AMD Halo; real local inference and a governed two-runtime lifecycle were physically exercised |
-| Last sanitized sync | 22 November 2026 (internal acceptance stages completed that morning) |
-| External availability | No public production service; full runtime is not published |
+| Architecture | Headless control plane, separate compute plane, governed inference boundary and read-first operator interface |
+| Current stage | Operator-supervised physical pilot on AMD Halo |
+| Last sanitized sync | 28 November 2026 |
+| External availability | No public production service or implementation |
 
 ## Capability maturity
 
 | Capability | Evidence tier | Scope and constraint |
 | --- | ---: | --- |
-| Application identity and capability authorization | 5 | Evaluated in local and isolated tests; no outside customer audit |
-| Model registry and deterministic routing | 5 | Requests to two approved model definitions exercised sequentially on hardware |
-| Local inference provider boundary | 5 | Real Qwen3 4B-class model request completed through HALO |
-| Admission control and occupancy awareness | 5 | Bounded, conservative physical tests; no capacity benchmark |
-| Per-runtime resource observation | 5 | Process identity and VRAM evidence measured; missing values remain explicit |
-| Governed multi-runtime start, reuse and stop | 5 | 14B-class model started, reused and safely stopped; in-flight stop refused |
-| Request-to-runtime pin and dispatch lease | 5 | Sequential requests correctly attributed; stale route refusal covered by isolation tests |
-| Coordinated Core/compute release activation | 5 | Physically activated a compatible pair; full rollback execution not in acceptance |
-| Local activity and operator inspection | 5 | Operational state observed during physical qualification |
-| Managed service runtime and reconciler | 5 | Evaluated in prior local/isolated scenarios |
-| Durable work queue and recovery | 5 | Isolated fault/recovery suites; not equivalent to all reboot scenarios |
-| PostgreSQL management | 4 | Implemented; acceptance of every live-database scenario not re-established in this scope |
-| General capacity-aware placement | 3 | Not a dynamic scheduler; only conservative observed-headroom gating exercised |
-| systemd and reboot resilience | 4 | Service restart and runtime restore observed; unattended reboot acceptance not established |
-| Long-duration, multi-user or external production operation | 0 | Not claimed |
+| Application identity and capability authorization | 5 | Evaluated locally; no external security audit |
+| Model registry and deterministic routing | 5 | Multiple approved runtime definitions exercised on hardware |
+| Local inference and runtime mediation | 5 | Both managed and external local runtime paths physically exercised |
+| Admission control and occupancy awareness | 5 | Conservative shared admission; incomplete or uncertain observations cause refusal |
+| Hardware and runtime observation | 5 | Evidence-aware resource and ownership status; unavailable measurements remain explicit |
+| Managed runtime start, reuse and stop | 5 | Physically exercised in approved scenarios |
+| Request attribution and recovery fencing | 5 | Bounded inference and regression cases; uncertain execution is not automatically replayed |
+| Release validation and activation | 5 | Preflight, compiled smoke and controlled activation; rollback rehearsed in isolation |
+| Reboot resilience | 5 | Headless reboot and approved runtime restoration physically exercised |
+| Recovery points and test restore | 5 | Governed staging restore completed without altering live state; not a production restore |
+| Coding workload integration | 5 | Optional HALO backend exercised through seven paired bounded tasks per backend; no silent fallback observed |
+| Durable job queue and managed services | 5 | Prior isolated fault and recovery evaluation |
+| PostgreSQL management | 4 | Implemented; comprehensive live-database requalification not established |
+| General capacity-aware scheduling | 3 | Conservative gating only; no automatic eviction or adaptive multi-model scheduler |
+| Sustained or external production operation | 0 | Not established |
 
-## Safety and verification
+## Latest evaluation
 
-- Models and workloads do not acquire authority to approve lifecycle changes.
-- Registered models are not assumed to be installed, granted, resident or ready.
-- Start checks live headroom; no automatic eviction of other workloads.
-- Stale runtime generations are rejected rather than silently redirected.
-- Stops require an idle backend and zero conflicting dispatch leases; refusal is a successful safety outcome.
-- Evaluations distinguish deterministic fixtures, isolated process failures, physical device observations and external production evidence.
+The private project's 28 November records report:
 
-**Latest bounded acceptance:** internal records report all VC-06B stages passing on 22 November 2026, including sequential routing to two resident model instances, zero duplicate runtime starts in the exercised case, an in-flight stop refusal and safe VRAM release. The suites recorded 58/58 deterministic infrastructure scenarios and 9/9 local process-fault scenarios passing. These are **project-maintained** results; private raw artifacts are not published.
+- 932 passing tests, 58/58 deterministic infrastructure scenarios, 9/9 local process-fault scenarios and 19/19 compiled-release smoke checks.
+- Physical inference, runtime attribution, headless reboot recovery, controlled release activation and governed staging recovery.
+- Seven paired coding tasks completed successfully on both direct and HALO-mediated paths. This small, controlled same-model comparison does not establish general coding-agent quality or performance superiority.
 
-## Open gaps
+The sustained operator-use gate remains open. Tool calling through the mediated coding path remains experimental beyond the exercised cases. No automatic eviction, general concurrent inference scheduling or completed migration of all independent workloads is claimed.
 
-Independent reproducibility of private hardware evidence; sustained load and endurance data; multi-user authorization and administration; end-to-end disaster recovery; independent security review; adoption beyond the developer's machine.
+The [22 November physical acceptance summary](PHYSICAL_ACCEPTANCE_2026-11-22.md) is retained as a historical baseline. The evidence above is project-maintained and has not been independently reproduced.
 
-**Scope:** This public edition does not distribute the implementation, exact policies, runtime configuration, binary digests, resource inventory, private endpoints, credentials or host logs. The sample code and screenshots remain synthetic.
+## Remaining gaps
+
+Sustained load and habitual use; broader client qualification; independent evaluation and security review; full disaster recovery; multi-user and external production operation.
+
+**Public boundary:** no private source, runtime configuration, exact policies, credentials, endpoints, host identifiers, operational records or personal data are distributed. Illustrative code and screenshots remain synthetic.
