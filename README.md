@@ -16,9 +16,9 @@ It tracks the hardware, the models, which workload may use which capability, how
 
 ---
 
-> **Public edition (updated 22 November 2026).** This repository is the public architecture and engineering edition of a private local-infrastructure project. It contains design documentation, illustrative contracts, a small illustrative routing function and synthetic data. It does **not** contain the production implementation, configuration or any infrastructure details. [Scope](#public-repository-scope).
+> **Public edition (updated 28 November 2026).** This repository is the public architecture and engineering edition of a private local-infrastructure project. It contains design documentation, illustrative contracts, a small illustrative routing function and synthetic data. It does **not** contain the production implementation, configuration or any infrastructure details. [Scope](#public-repository-scope).
 
-**Latest physical milestone:** real, operator-supervised local model inference and governed 4B/14B-class runtime lifecycle were exercised on AMD Halo hardware on 21–22 November 2026. [Read the sanitized acceptance matrix and its limits](docs/PHYSICAL_ACCEPTANCE_2026-11-22.md). This is a single-host pilot, **not production readiness**.
+**Latest physical milestone (28 November 2026):** the single-host pilot now includes a governed local inference boundary for managed and externally hosted model runtimes, headless reboot recovery, release validation, and an experimentally qualified HALO-backed coding workflow. A controlled same-model IDE comparison completed seven bounded tasks through each backend. Sustained operator use remains pending. [Evidence and limitations](docs/PROJECT_PROFILE.md). The [22 November acceptance record](docs/PHYSICAL_ACCEPTANCE_2026-11-22.md) remains historical.
 
 ## Architecture
 
@@ -81,7 +81,7 @@ It is infrastructure. It is not a chatbot or an agent, and it doesn't do any rea
 
 ## Local inference
 
-Workloads never call a model runtime directly. HALO resolves the capability to a registered model, checks that the model is enabled and capable, and calls the runtime through an OpenAI-compatible HTTP boundary with a timeout. The endpoints and internal model references stay server-side. Inference is **off by default** and has to be enabled explicitly. → [docs/local-first-design.md](docs/local-first-design.md)
+Workloads using HALO address its inference boundary rather than a model runtime directly. Independent clients can still use their own backends; HALO does not claim machine-wide exclusivity. HALO resolves the capability to a registered model, checks that the model is enabled and capable, and calls the runtime through an OpenAI-compatible HTTP boundary with a timeout. The private pilot now mediates both daemon-owned runtimes and an external local runtime through shared bounded admission. Runtime observations and context eligibility must be verified; uncertain execution is fenced rather than replayed. The endpoints and internal model references stay server-side. Inference is **off by default** and has to be enabled explicitly. → [docs/local-first-design.md](docs/local-first-design.md)
 
 ## Model registry
 
@@ -140,7 +140,7 @@ The Control Room image above is rendered from exactly these files.
 
 ## Current development status
 
-**Private system, as observed 22 November 2026:** operator-supervised local hardware pilot. The original frozen pre-Halo baseline is historical, not the current state. The results below are described in the [sanitized physical acceptance summary](docs/PHYSICAL_ACCEPTANCE_2026-11-22.md); the raw host evidence remains private.
+**Historical baseline, as observed 22 November 2026:** operator-supervised local hardware pilot. The original frozen pre-Halo baseline is historical, not the current state. The results below are described in the [sanitized physical acceptance summary](docs/PHYSICAL_ACCEPTANCE_2026-11-22.md); the raw host evidence remains private.
 
 | Area | State | Evidence boundary |
 | --- | --- | --- |
@@ -158,6 +158,19 @@ The Control Room image above is rendered from exactly these files.
 | External clients or commercial deployment | Not established | Local personal infrastructure only |
 
 The difference between **implemented**, **tested in isolation**, **observed on hardware** and **proven in sustained operation** is intentional. Nothing in this public edition should be interpreted as an independent audit or an external production endorsement.
+
+### Operational readiness update — 28 November 2026
+
+| Area | Latest bounded evidence |
+| --- | --- |
+| Release and recovery | Validated release preflight, rollback rehearsal and headless reboot with approved runtime recovery; a governed staging restore completed without altering live state. |
+| Unified inference | Managed and externally mediated local inference exercised on hardware, with shared admission, explicit ownership and conservative refusal when observations are insufficient. |
+| Coding workload | Open VS Code Agent remains a standalone product with an optional HALO backend. Seven paired bounded coding tasks passed on both direct and mediated paths; no silent fallback was observed. Tool calling remains experimental beyond this scope. |
+| Hardware and operator visibility | Improved runtime ownership, effective limits, GPU telemetry and evidence-aware status. Missing observations are still represented as unknown. |
+| Verification | Private project records report 932 passing tests, 58/58 deterministic infrastructure scenarios, 9/9 local process-fault scenarios and 19/19 compiled-release smoke checks. |
+| Outstanding | Sustained habitual use, independent validation, general concurrent scheduling, full disaster recovery and broader consumer qualification. No production-readiness claim. |
+
+These are developer-maintained records from a bounded single-host qualification, not independent benchmarks. IRIS and other workloads remain independent consumers; their migration to the shared inference boundary is not assumed complete.
 
 Maturity by capability: [docs/PROJECT_PROFILE.md](docs/PROJECT_PROFILE.md). Test scope and caveats: [physical acceptance summary](docs/PHYSICAL_ACCEPTANCE_2026-11-22.md).
 
