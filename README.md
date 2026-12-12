@@ -16,9 +16,11 @@ It tracks the hardware, the models, which workload may use which capability, how
 
 ---
 
-> **Public edition (updated 28 November 2026).** This repository is the public architecture and engineering edition of a private local-infrastructure project. It contains design documentation, illustrative contracts, a small illustrative routing function and synthetic data. It does **not** contain the production implementation, configuration or any infrastructure details. [Scope](#public-repository-scope).
+> **Public edition (updated 12 December 2026).** This repository is the public architecture and engineering edition of a private local-infrastructure project. It contains design documentation, illustrative contracts, a small illustrative routing function and synthetic data. It does **not** contain the production implementation, configuration or any infrastructure details. [Scope](#public-repository-scope).
 
 **Latest physical milestone (28 November 2026):** the single-host pilot now includes a governed local inference boundary for managed and externally hosted model runtimes, headless reboot recovery, release validation, and an experimentally qualified HALO-backed coding workflow. A controlled same-model IDE comparison completed seven bounded tasks through each backend. Sustained operator use remains pending. [Evidence and limitations](docs/PROJECT_PROFILE.md). The [22 November acceptance record](docs/PHYSICAL_ACCEPTANCE_2026-11-22.md) remains historical.
+
+**Engineering update — 12 December 2026:** the private project now includes a model performance lab and additional serving safeguards at source level. This does not supersede the November physical acceptance evidence: the new source changes are not deployed, and the candidate model-quality campaign is pending.
 
 ## Architecture
 
@@ -173,6 +175,19 @@ The difference between **implemented**, **tested in isolation**, **observed on h
 These are developer-maintained records from a bounded single-host qualification, not independent benchmarks. IRIS and other workloads remain independent consumers; their migration to the shared inference boundary is not assumed complete.
 
 Maturity by capability: [docs/PROJECT_PROFILE.md](docs/PROJECT_PROFILE.md). Test scope and caveats: [physical acceptance summary](docs/PHYSICAL_ACCEPTANCE_2026-11-22.md).
+
+### Model performance and serving — December 2026
+
+The next engineering stage focuses on reproducible local-model evaluation and conservative inference admission, not on maximizing a benchmark score in isolation.
+
+| Capability | Current evidence boundary |
+| --- | --- |
+| Model performance evaluation | Typed evaluation records, held-out task design and reproducible comparison workflow implemented in the private source. |
+| Model selection | Promotion requires measured operational advantage and no security regression; evaluation results are not automatic authorization. |
+| Serving and recovery | Additional admission and uncertain-execution safeguards implemented; deployment and physical qualification of this revision remain pending. |
+| Candidate campaign | Not run. No new model-quality result, promotion, performance improvement or production-readiness claim. |
+
+The November hardware pilot remains the latest physical acceptance record described in this public edition. December changes are summarized at capability level only; no host configuration, telemetry, private policies or raw evaluation assets are included.
 
 ## Public repository scope
 
